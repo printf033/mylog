@@ -306,7 +306,8 @@ namespace mylog
                 std::fwrite(msg.data(), 1, msg.size(), stdout);
                 std::fflush(stdout);
 #if defined(__ANDROID__)
-                __android_log_print(ANDROID_LOG_INFO, "mynetd-kernel", "%.*s", static_cast<int>(msg.size()), msg.data());
+                __android_log_print(ANDROID_LOG_INFO, "mynetd-kernel", "%.*s", static_cast<int>(msg.size()),
+                                    msg.data());
 #endif
             }
         }
