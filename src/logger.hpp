@@ -287,6 +287,10 @@ namespace mylog
         explicit constexpr operator bool() const noexcept { return fn != nullptr; }
     };
 
+#if defined(__ANDROID__)
+#include <android/log.h>
+#endif
+
     namespace detail
     {
         /**
@@ -298,7 +302,13 @@ namespace mylog
         inline void stdoutOutput(void * /*ctx*/, std::string_view msg)
         {
             if (!msg.empty())
+            {
                 std::fwrite(msg.data(), 1, msg.size(), stdout);
+                std::fflush(stdout);
+#if defined(__ANDROID__)
+                __android_log_print(ANDROID_LOG_INFO, "mynetd-kernel", "%.*s", static_cast<int>(msg.size()), msg.data());
+#endif
+            }
         }
 
         /**
